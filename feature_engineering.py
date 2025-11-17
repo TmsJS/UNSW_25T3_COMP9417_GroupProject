@@ -42,9 +42,9 @@ for col in pollutant_cols:
     for h in moving_hrs:
         df[f"{col}_moving_avg_{h}hr"] = df[col].rolling(window=h).mean()
 
-# dropping rows with NaNs from lag/moving average calculations
+# dropping rows with NaNs from lag and moving average calculations
 df_fe = df.dropna().reset_index(drop=True)
 
 # save feature engineering data
-df_fe.to_csv("feature_engineered.csv", index=False)
+df_fe.to_csv("temporalFeaturesDataset/feature_engineered.csv", index=False)
 print("Feature engineering complete. Saved to feature_engineered.csv")
